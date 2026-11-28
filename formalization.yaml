@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 199 for vertex connectivity at most one"
+  description: >-
+    WOWII Conjecture 199 of Graffiti.pc asserts that a connected graph G with
+    tree(G) − 2 ≤ κ(G) has a Hamiltonian path, where tree(G) is the order of a largest induced tree
+    and κ(G) the vertex connectivity. The conjecture is open. This project proves it when
+    κ(G) ≤ 1, in the stronger form that every connected graph whose induced trees have at most
+    three vertices has a Hamiltonian path. The proof first shows that such a graph has no
+    independent set of size three: a shortest path between non-adjacent vertices, or a claw, would
+    give an induced tree on four vertices. A longest-path rotation argument then shows that a
+    connected graph with independence number at most two has a Hamiltonian path.
+  authors:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C05", "05C40"]
+
+sources:
+  - title: "Written on the Wall II: Conjectures of Graffiti.pc, Conjecture 199"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "WOWII-199"
+    type: "web conjecture list"
+    location: "http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj199"
+    relationship: "formalizes"
+    note: "The conjecture itself. This project proves the case of vertex connectivity at most one."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Independence, radius and Hamiltonian paths"
+    authors:
+      - "Ermelinda DeLaViña"
+      - "Ryan Pepper"
+      - "Bill Waller"
+    id: "https://www.uhd.edu/documents/academics/sciences/ind-radius-hamiltonian-pathsdec.pdf"
+    type: "preprint"
+    location: "https://www.uhd.edu/documents/academics/sciences/ind-radius-hamiltonian-pathsdec.pdf"
+    relationship: "background"
+    note: "Lists Graffiti.pc 199 as an open problem (Conjecture 3) and relates it to the Chvátal–Erdős theorem."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: WrittenOnTheWallII/GraphConjecture199.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "google-deepmind/formal-conjectures@f606af160664c5a10952e9a957b100a1cd45bbeb"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean"
+    relationship: "other"
+    note: >-
+      Source of the Lean reading of the conjecture and of the definitions largestInducedTreeSize
+      and vertexConnectivity (FormalConjecturesForMathlib), copied verbatim under the Apache
+      License 2.0. The second theorem here is the Formal Conjectures statement with the extra
+      hypothesis vertexConnectivity G ≤ 1.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Partial: proves WOWII Conjecture 199 for graphs of vertex connectivity at most one, and the
+    stronger statement that every connected graph with largestInducedTreeSize at most three has a
+    Hamiltonian path. The conjecture for vertex connectivity at least two remains open. Computer
+    searches (not formalized) found no counterexample among all connected graphs on at most 11
+    vertices.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent working in a local shell with Lean 4, Lake, Mathlib, nauty and C/Python search
+        programs. It tested candidate lemmas exhaustively on small graphs, found the argument for
+        the case of connectivity at most one, and wrote the Lean proof, compiling it repeatedly.
+      cost:
+        wall_time: "about one night of mixed search and formalization"
+        spend_usd: "subscription-based"
+        hardware: "local machine (8 cores, 64 GB RAM)"
+      prompting_notes: >-
+        The human asked the agent to work on WOWII Conjecture 199 and later to work autonomously.
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean code was written by the AI agent under the direction of the responsible maintainer.
+    Correctness rests on the Lean kernel and Comparator; no human has reviewed the proof line by
+    line.
+
+fidelity:
+  divergences: >-
+    The second theorem is the Formal Conjectures statement conjecture199 with the additional
+    hypothesis vertexConnectivity G ≤ 1. The section variable Nontrivial α of that file is not
+    needed and is omitted. The first theorem is a stronger auxiliary statement.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The definitions were compared character by character with Formal Conjectures. No independent
+    human mathematical review has been performed.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture199"
+  statements:
+    - source: "Connected graphs with tree(G) ≤ 3 are traceable"
+      lean: "WrittenOnTheWallII.GraphConjecture199.hamiltonian_of_largestInducedTreeSize_le_three"
+      module: "Challenge"
+      status: "proved"
+      note: "Stronger auxiliary statement covering the case κ(G) ≤ 1 of the conjecture."
+    - source: "WOWII Conjecture 199, case κ(G) ≤ 1"
+      lean: "WrittenOnTheWallII.GraphConjecture199.conjecture199_of_vertexConnectivity_le_one"
+      module: "Challenge"
+      status: "proved"
+      note: "The Formal Conjectures statement with the extra hypothesis vertexConnectivity G ≤ 1."
+
+acknowledgements: >-
+  Mathlib; the Formal Conjectures project for the statement and definitions; nauty for the graph
+  enumerations; Palomar's starter template.

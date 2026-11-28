@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture199.hamiltonian_of_largestInducedTreeSize_le_three",
+    "WrittenOnTheWallII.GraphConjecture199.conjecture199_of_vertexConnectivity_le_one"
+  ],
+  "definition_names": [
+    "SimpleGraph.largestInducedTreeSize",
+    "SimpleGraph.vertexConnectivity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
